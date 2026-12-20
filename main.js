@@ -7,52 +7,110 @@ const metrics = [
 
 const focusAreas = [
   {
-    title: "Generative AI, Agents & Voice",
+    title: "Generative AI & Fine-Tuning",
     summary:
-      "Designing production LLM and agent systems — routed multi-agent architectures, guardrails, retrieval, and near real-time voice interfaces.",
+      "Training and fine-tuning LLMs, VLMs and vision models — from data pipelines to production — picking the smallest model that meets the bar on accuracy, latency and cost.",
     bullets: [
-      "Routed multi-agent orchestration with guardrails to prevent drift",
-      "Near real-time voice-to-voice pipelines (streaming ASR + TTS)",
-      "Self-hosted LLM serving on GPU infrastructure (vLLM, SGLang, llama.cpp)",
-      "Agentic RAG and GraphRAG over vector stores and Neo4j knowledge graphs"
+      "LLM & VLM fine-tuning: LoRA / PEFT, LLaMA-Factory, Unsloth, Hugging Face",
+      "Medical and domain VLMs: MedGemma, PaliGemma, Qwen-VL, Florence-2",
+      "Small-LLM routers that beat larger models on accuracy, latency and cost",
+      "Machine learning & deep learning with PyTorch, from data to deployment"
     ]
   },
   {
-    title: "Computer Vision at Scale",
+    title: "Agentic AI & Harness Engineering",
     summary:
-      "Architecting multi-stage vision pipelines that stay accurate and affordable across hours of continuous high-resolution video.",
+      "Designing the runtime around LLM agents — orchestration, permissions, retrieval and evaluation — so agents stay reliable at scale.",
     bullets: [
-      "High-recall detection plus temporal logic, with VLM verification to cut false positives",
-      "Detection & segmentation: YOLO (v3–v11), RT-DETR, SAM/SAM2, nnU-Net",
-      "OCR pipelines for complex documents, including Arabic script",
-      "Cost-aware architecture: the right model at the right stage"
+      "Routed multi-agent orchestration with guardrails and structured outputs",
+      "MCP tool registries with role-scoped access control",
+      "Hybrid RAG and GraphRAG over vector stores and knowledge graphs",
+      "Tracing, evaluation and safe escalation to humans"
     ]
   },
   {
-    title: "Medical Imaging & 3D Pipelines",
+    title: "AI Governance & Security",
     summary:
-      "Building segmentation and report-generation services for CT, MRI, and X-ray with sub-second to low-second latency.",
+      "Turning policy into engineering controls for sovereign, auditable AI in government and healthcare.",
     bullets: [
-      "3D multi-organ and tumor segmentation APIs (kidney, pancreas, colon)",
-      "Medical VLM fine-tuning: MedGemma, PaliGemma, CXR-GPT",
-      "DICOM / NIfTI orchestration with MONAI, ITK, VTK",
-      "Optimized inference: 1.2–2s in 3D, ~0.1s in 2D"
+      "Responsible AI: human-in-the-loop design, audit trails, data residency",
+      "Model-adoption gates on accuracy, bias, privacy, cost and sovereignty",
+      "Securing LLM agents against prompt injection, data leakage and tool misuse",
+      "OWASP Top 10 for LLM Apps, UAE AI Charter, EU AI Act risk tiers"
     ]
   },
   {
-    title: "AI Infrastructure & Deployment",
+    title: "Real-Time Voice AI",
     summary:
-      "On-premise and hybrid AI infrastructure built for security, data residency, and regulated environments.",
+      "Streaming speech-to-speech agents on fully self-hosted STT, LLM and TTS, optimised for concurrent users and CPU-only devices.",
     bullets: [
-      "On-prem GPU inference, provisioning, and model serving",
+      "Voice-to-voice agents delivered as reusable platform services",
+      "ASR evaluation and selection on real use cases",
+      "Arabic ASR 33× faster on CPU (int8 quantisation + speculative decoding)",
+      "Whisper, Parakeet, Qwen3-TTS and streaming pipelines"
+    ]
+  },
+  {
+    title: "Computer Vision & Medical Imaging",
+    summary:
+      "Multi-stage vision pipelines and medical imaging services that stay accurate and affordable in production.",
+    bullets: [
+      "Detection, tracking, LPR and OCR, including Arabic script",
+      "VLM verification inside large-scale video pipelines",
+      "3D multi-organ and tumour segmentation (1.2–2s in 3D, ~0.1s in 2D)",
+      "YOLO, RT-DETR, SAM/SAM2, DINOv3, nnU-Net, MONAI"
+    ]
+  },
+  {
+    title: "AI Infrastructure & Inference",
+    summary:
+      "On-premise and hybrid AI infrastructure built for security, data residency and regulated environments.",
+    bullets: [
+      "On-prem GPU inference and serving (vLLM, SGLang, llama.cpp)",
+      "Quantisation, speculative decoding, CPU and edge deployment",
       "Hybrid cloud / on-prem architectures (AWS, GCP, Azure)",
-      "Docker, Kubernetes, FastAPI, WebSocket streaming services",
-      "Edge & optimization: Jetson, MIG partitioning, ONNX"
+      "Docker, Kubernetes, FastAPI, Jetson, MIG, ONNX"
     ]
   }
 ];
 
 const skillGroups = [
+  {
+    title: "LLMs, VLMs & Fine-Tuning",
+    items: [
+      "Qwen / Qwen-VL",
+      "Llama",
+      "Gemma / MedGemma",
+      "PaliGemma",
+      "Florence-2",
+      "LoRA / PEFT",
+      "LLaMA-Factory",
+      "Unsloth"
+    ]
+  },
+  {
+    title: "Voice & Speech",
+    items: [
+      "Whisper",
+      "Parakeet",
+      "Cohere Transcribe",
+      "Qwen3-TTS",
+      "Streaming STT/TTS",
+      "Speculative decoding",
+      "int8 quantisation"
+    ]
+  },
+  {
+    title: "AI Governance & Security",
+    items: [
+      "Responsible AI",
+      "Human-in-the-loop",
+      "OWASP LLM Top 10",
+      "UAE AI Charter",
+      "EU AI Act",
+      "Data sovereignty"
+    ]
+  },
   {
     title: "Vision & Detection",
     items: [
@@ -121,12 +179,15 @@ const skillGroups = [
     title: "Agentic & Retrieval",
     items: [
       "Agent harnessing",
+      "MCP servers",
+      "Multi-agent orchestration",
       "Tool-calling",
       "Guardrails",
       "LangChain",
       "LlamaIndex",
       "CrewAI",
-      "RAG pipelines"
+      "LangGraph",
+      "Hybrid RAG"
     ]
   },
   {
@@ -148,14 +209,10 @@ const experiences = [
     company: "Abu Dhabi Executive Office (ADEO)",
     period: "Mar 2026 – Present",
     summary:
-      "Delivering strategic government AI programs end-to-end — from problem definition and architecture through model evaluation and on-premise deployment — while guiding a team of 3 engineers on project execution.",
+      "Building sovereign, governed Generative AI solutions for government — from architecture to on-premise deployment.",
     highlights: [
-      "Led the design and delivery of an end-to-end AI recruitment platform covering the full hiring lifecycle, from CV ingestion to AI-assisted interview analysis and evidence-based candidate comparison.",
-      "Architected a near real-time voice-to-voice screening agent using a routed multi-agent design with guardrails, built on self-hosted LLMs — so candidates are assessed on more than a CV alone.",
-      "Designed a multi-stage computer vision pipeline for emergency-vehicle obstruction detection: high-recall detection plus temporal logic, followed by VLM verification, making hours of continuous 4K video computationally tractable.",
-      "Built an OCR pipeline to automate processing of complex internal documents, enabling downstream AI workflows.",
-      "Benchmark and evaluate candidate models before deployment, weighing accuracy, latency, cost, privacy, and on-premise constraints.",
-      "Participate in building new AI infrastructure aligned with organization-wide AI enablement."
+      "Government Generative AI programmes: LLM & VLM fine-tuning and deployment, multi-agent platforms, real-time speech & voice agents, video perception.",
+      "Self-hosted LLM serving, hybrid RAG & OCR, MCP access control, AI governance & LLM security, on-premise AI infrastructure."
     ]
   },
   {
@@ -167,7 +224,7 @@ const experiences = [
     highlights: [
       "Led development of medical VLM and GenAI products through to deployment at leading healthcare institutions.",
       "Designed and deployed on-premise AI infrastructure for company products and enterprise healthcare customers, meeting security and regulatory requirements.",
-      "Architected the EraBot RAG platform: agentic LLM orchestration, prompt-engineered guardrails, hybrid retrieval, and request gating for grounded clinical responses.",
+      "Architected an agentic RAG platform: LLM orchestration, prompt-engineered guardrails, hybrid retrieval, and request gating for grounded clinical responses.",
       "Fine-tuned a small-parameter LLM as a semantic router, surpassing larger models in routing accuracy while cutting latency and inference cost.",
       "Scaled chest X-ray QA and radiology report generation by fine-tuning medical VLMs (MedGemma, PaliGemma, CXR-GPT).",
       "Productionized 2D/3D multi-organ segmentation (1.2–2s in 3D, ~0.1s in 2D) and real-time WebSocket Whisper ASR.",
